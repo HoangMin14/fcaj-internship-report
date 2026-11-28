@@ -1,0 +1,17 @@
+{{- $file := .Get "file" -}}
+{{- $caption := .Get "caption" -}}
+{{- $alt := .Get "alt" | default $caption -}}
+{{- $src := printf "img/proposal/%s" $file -}}
+<figure class="proposal-figure" style="margin: 1.5rem 0; text-align: center;">
+  <a class="proposal-image-link" href="{{ $src | relURL }}" target="_blank" rel="noopener">
+    <img src="{{ $src | relURL }}" alt="{{ $alt }}" loading="lazy" style="display: block; max-width: 100%; height: auto; margin: 0 auto;" onload="this.parentElement.hidden=false; this.parentElement.nextElementSibling.hidden=true;" onerror="this.parentElement.hidden=true; this.parentElement.nextElementSibling.hidden=false;">
+  </a>
+  <div class="proposal-image-placeholder" style="padding: 2rem 1rem; border: 1px dashed #8c8c8c; border-radius: 4px; background: #f7f7f7;">
+    {{- if eq .Page.Lang "vi" -}}
+    Hình minh họa sẽ được bổ sung.
+    {{- else -}}
+    The illustration will be added here.
+    {{- end -}}
+  </div>
+  <figcaption style="margin-top: 0.65rem; font-size: 0.95em;">{{ $caption }}</figcaption>
+</figure>

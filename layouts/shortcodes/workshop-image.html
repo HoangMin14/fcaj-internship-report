@@ -1,0 +1,14 @@
+{{- $file := .Get "file" -}}
+{{- $caption := .Get "caption" -}}
+{{- $alt := .Get "alt" | default $caption -}}
+{{- $src := printf "img/workshop/%s" $file -}}
+<figure class="workshop-figure" style="margin: 1.5rem 0; text-align: center;">
+{{- if os.FileExists (printf "static/%s" $src) }}
+  <a href="{{ $src | relURL }}" target="_blank" rel="noopener"><img src="{{ $src | relURL }}" alt="{{ $alt }}" loading="lazy" style="display: block; max-width: 100%; height: auto; margin: 0 auto;"></a>
+{{- else }}
+  <div class="workshop-image-placeholder" style="padding: 1.75rem 1rem; border: 1px dashed #888; background: #f7f7f7;">
+  {{- if eq .Page.Lang "vi" -}}Ảnh minh chứng dự án sẽ được bổ sung tại đây.{{- else -}}Project evidence will be added here.{{- end -}}
+  </div>
+{{- end }}
+  <figcaption style="margin-top: 0.65rem; font-size: 0.95em;">{{ $caption }}</figcaption>
+</figure>

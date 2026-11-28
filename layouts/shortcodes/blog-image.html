@@ -1,0 +1,10 @@
+{{- $file := .Get "file" -}}
+{{- $caption := .Get "caption" -}}
+{{- $alt := .Get "alt" | default $caption -}}
+{{- $src := printf "img/blogs/%s" $file -}}
+<figure class="blog-image" style="margin: 1.5rem 0; text-align: center;">
+  <a href="{{ $src | relURL }}" target="_blank" rel="noopener">
+    <img src="{{ $src | relURL }}" alt="{{ $alt }}" loading="lazy" style="display: block; width: auto; max-width: min(100%, 900px); height: auto; max-height: 650px; object-fit: contain; margin: 0 auto;">
+  </a>
+  <figcaption style="margin-top: 0.65rem; font-size: 0.95em;">{{ $caption }}</figcaption>
+</figure>

@@ -1,0 +1,4 @@
+{{- $src := .Get "src" | default "images/avatar.jpg" -}}
+{{- $alt := .Get "alt" | default .Page.Site.Params.author -}}
+<img src="{{ $src | relURL }}" alt="{{ $alt }}" width="220" style="max-width: 100%; height: auto;">
+

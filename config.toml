@@ -1,0 +1,60 @@
+# Local preview default; GitHub Pages supplies the production URL via --baseURL.
+baseURL = "/"
+relativeURLs = false
+canonifyURLs = false
+defaultContentLanguage = "en"
+defaultContentLanguageInSubdir = false
+theme = "hugo-theme-learn"
+timeZone = "Asia/Ho_Chi_Minh"
+
+[outputs]
+home = ["HTML", "RSS", "JSON"]
+
+[params]
+themeVariant = "workshop"
+author = "Nguyễn Hoàng Minh"
+description = "Báo cáo thực tập Workforce Bootcamp - First Cloud AI Journey của Nguyễn Hoàng Minh."
+showVisitedLinks = true
+disableBreadcrumb = false
+disableNextPrev = false
+
+[Languages.vi]
+title = "Báo cáo thực tập"
+weight = 2
+label = "Tiếng Việt"
+
+[[Languages.vi.menu.shortcuts]]
+name = "<i class='fab fa-aws'></i> AWS Study Group - Blog"
+identifier = "AWS Study Group"
+url = "https://awsstudygroup.com"
+weight = 20
+
+[[Languages.vi.menu.shortcuts]]
+name = "<i class='fab fa-facebook'></i> AWS Study Group - Nhóm FB"
+identifier = "AWS Study Group FB"
+url = "https://www.facebook.com/groups/awsstudygroupfcj"
+weight = 30
+
+[markup.goldmark.renderer]
+unsafe = true
+
+[Languages.en]
+title = "Internship Report"
+weight = 1
+label = "English"
+
+[Languages.en.params]
+description = "Workforce Bootcamp - First Cloud AI Journey internship report by Nguyễn Hoàng Minh."
+
+[[Languages.en.menu.shortcuts]]
+name = "<i class='fab fa-aws'></i> AWS Study Group - Blog"
+identifier = "AWS Study Group"
+url = "https://awsstudygroup.com"
+weight = 20
+
+[[Languages.en.menu.shortcuts]]
+name = "<i class='fab fa-facebook'></i> AWS Study Group - Facebook Group"
+identifier = "AWS Study Group FB"
+url = "https://www.facebook.com/groups/awsstudygroupfcj"
+weight = 30
+

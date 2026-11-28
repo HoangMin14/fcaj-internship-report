@@ -1,0 +1,11 @@
+{{- $file := .Get "file" -}}
+{{- $caption := .Get "caption" -}}
+{{- $alt := .Get "alt" | default $caption -}}
+{{- $src := printf "img/events/%s" $file -}}
+<figure class="event-photo" style="margin: 1.5rem 0; text-align: center;">
+  <a class="event-photo-link" href="{{ $src | relURL }}" target="_blank" rel="noopener"><img src="{{ $src | relURL }}" alt="{{ $alt }}" loading="lazy" style="display: block; width: auto; max-width: min(100%, 600px); height: auto; max-height: 400px; object-fit: contain; margin: 0 auto;" onload="this.parentElement.hidden=false; this.parentElement.nextElementSibling.hidden=true;" onerror="this.parentElement.hidden=true; this.parentElement.nextElementSibling.hidden=false;"></a>
+  <div class="event-photo-placeholder" style="padding: 1.75rem 1rem; border: 1px dashed #888; background: #f7f7f7;">
+    {{- if eq .Page.Lang "vi" -}}Ảnh tham dự sự kiện sẽ được bổ sung tại đây.{{- else -}}An event attendance photo will be added here.{{- end -}}
+  </div>
+  <figcaption style="margin-top: 0.65rem; font-size: 0.95em;">{{ $caption }}</figcaption>
+</figure>
