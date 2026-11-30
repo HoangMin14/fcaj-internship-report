@@ -6,7 +6,7 @@ Proposal sử dụng **4 ảnh**: **1 ảnh kiến trúc hiện có + 3 ảnh AW
 
 | Vị trí | Nội dung | Tên file |
 |---|---|---|
-| Mục 3 — Kiến trúc giải pháp | Sơ đồ kiến trúc hiện có, giữ nguyên | `architecture-overview.png` |
+| Mục 3 — Kiến trúc giải pháp | Sơ đồ kiến trúc cập nhật, có S3 Gateway Endpoint | `architecture-overview.png` |
 | Mục 6 — Hình 2 | Tổng estimate và các dòng dịch vụ đầu trang 1 | `budget-estimate-01.png` |
 | Mục 6 — Hình 3 | Phần còn lại của danh sách trang 1 | `budget-estimate-02.png` |
 | Mục 6 — Hình 4 | Trang 2: CloudTrail, CloudWatch dòng 2 và SNS | `budget-estimate-03.png` |
@@ -122,7 +122,7 @@ Nếu ảnh đã được chụp sẵn, chỉ cần lưu/đổi tên theo đúng
 ## 7. Để ảnh tự hiện trên website
 
 1. Chép ba file PNG vào `static/img/proposal/`.
-2. Giữ nguyên `architecture-overview.png` đang có.
+2. Thay nội dung ảnh bằng sơ đồ cập nhật; giữ tên `architecture-overview.png`. Dùng cùng sơ đồ cho `static/img/workshop/5.1-architecture.png`.
 3. Mở trang Proposal bằng menu báo cáo ở cả hai ngôn ngữ.
 4. Nếu dùng Hugo server, đợi rebuild rồi tải lại trang; dùng Ctrl+F5 nếu trình duyệt còn giữ ảnh cũ.
 5. Nếu site đã deploy, commit/push ảnh cùng báo cáo và chờ build/deploy.

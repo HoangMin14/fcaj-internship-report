@@ -1,6 +1,6 @@
 # Workshop Alphabet Universe
 
-**Cập nhật:** 27/11/2026. **Nội dung:** 23 mục, 48 vị trí ảnh dùng chung với bản tiếng Anh.
+**Cập nhật:** 30/11/2026. **Nội dung:** 23 mục, 50 vị trí ảnh dùng chung với bản tiếng Anh.
 
 Workshop trình bày dự án nhóm đã hoàn thành và hướng dẫn bổ sung minh chứng từ hệ thống hiện có. Mục Clean up chỉ hướng dẫn chụp vị trí thao tác; không thực thi xóa tài nguyên.
 
@@ -41,7 +41,6 @@ Nhóm đã hoàn thành ứng dụng học từ vựng tiếng Anh Alphabet Univ
 Các chương được tổ chức theo thành phần của hệ thống. Tại mỗi vị trí ảnh, thành viên mở tài nguyên hiện có hoặc hồ sơ kết quả đã lưu để chụp minh chứng. Nội dung hướng dẫn giúp hoàn thiện báo cáo của sản phẩm đã làm xong.
 
 ### Nội dung
-
 - [5.1. Tổng quan dự án đã triển khai](#ws-5-1)
 - [5.2. Thông tin triển khai và hồ sơ minh chứng](#ws-5-2)
 - [5.3. Hạ tầng mạng và máy chủ](#ws-5-3)
@@ -52,8 +51,7 @@ Các chương được tổ chức theo thành phần của hệ thống. Tại 
 - [5.8. Clean up tài nguyên](#ws-5-8)
 
 ### Bộ minh chứng
-
-Workshop có **23 trang cho mỗi ngôn ngữ**, dùng chung **48 vị trí ảnh**. Ảnh lấy từ AWS Console, màn hình sản phẩm, dữ liệu RDS và hồ sơ vận hành/kiểm thử thật. Khi ảnh được bổ sung, nhóm rà lại thông số và chú thích để khớp đúng trạng thái đã chụp.
+Workshop có **23 trang cho mỗi ngôn ngữ**, dùng chung **50 vị trí ảnh**. Ảnh lấy từ AWS Console, màn hình sản phẩm, dữ liệu RDS và hồ sơ vận hành/kiểm thử thật. Khi ảnh được bổ sung, nhóm rà lại thông số và chú thích để khớp đúng trạng thái đã chụp.
 
 Các phần chưa có ảnh vẫn được hiển thị vị trí chờ. Cấu hình backup, WAF Monitor và lịch sử test được mô tả theo đúng phạm vi bằng chứng hiện có.
 
@@ -66,22 +64,21 @@ Các phần chưa có ảnh vẫn được hiển thị vị trí chờ. Cấu h
 Alphabet Universe là ứng dụng học từ vựng tiếng Anh qua hình ảnh, âm thanh và trò chơi sắp xếp chữ cái. Nhóm đã hoàn thành frontend, backend, dữ liệu nghiệp vụ và triển khai trên AWS. Phần Workshop trình bày hệ thống đang có cùng các ảnh minh chứng cho kết quả triển khai.
 
 #### Kiến trúc của dự án
-
 Frontend sử dụng TypeScript và CSS được hosting bằng Amplify; CloudFront cung cấp điểm vào HTTPS cho API Spring Boot trên EC2. Cognito quản lý danh tính, RDS PostgreSQL lưu nghiệp vụ, S3 lưu ảnh/audio và Polly tạo phát âm. IAM, VPC, EBS, Systems Manager, CloudWatch, SNS, CloudTrail và WAF đảm nhiệm các phần hạ tầng, quyền và vận hành.
 
 ![Kiến trúc Alphabet Universe đã triển khai](img/workshop/5.1-architecture.png)
 
 *Hình 5.1.1. Kiến trúc Alphabet Universe đã triển khai*
 
-#### Phạm vi minh chứng
+EC2 truy cập S3 cùng Region qua **S3 Gateway Endpoint alphabet-lab-s3-gateway**, liên kết với public route table. Trình duyệt tải media trực tiếp bằng presigned URL; luồng này khác với kết nối EC2–S3.
 
+#### Phạm vi minh chứng
 - Hạ tầng backend tại **us-east-1**; Amplify được quản lý tại **ap-southeast-2**.
 - Hai vai trò **Learner** và **Admin**; dữ liệu học/game được lưu trên RDS.
 - Ảnh cần phản ánh đúng Region, cấu hình, thời điểm và trạng thái của tài nguyên nhóm đang sử dụng.
 - Phần ghi nhận vận hành dựa trên log, lịch sử cảnh báo và dữ liệu đã có.
 
 #### Cách bổ sung ảnh
-
 Mở tài nguyên hiện có hoặc màn hình đã hoàn thành, xem thông tin cần chứng minh và chụp tại vị trí được chỉ dẫn. Sơ đồ lấy từ bản vẽ hiện tại của nhóm. Chú thích và nội dung báo cáo được đối chiếu với ảnh trước khi nộp.
 
 <a id="ws-5-2"></a>
@@ -89,7 +86,6 @@ Mở tài nguyên hiện có hoặc màn hình đã hoàn thành, xem thông tin
 ### 5.2. Thông tin triển khai và hồ sơ minh chứng
 
 #### Thông tin của hệ thống
-
 | Thành phần | Giá trị được ghi nhận |
 |---|---|
 | Frontend | Amplify app **english-learn-game-FE**, tích hợp GitHub, branch main |
@@ -97,11 +93,11 @@ Mở tài nguyên hiện có hoặc màn hình đã hoàn thành, xem thông tin
 | Dịch vụ backend | **alphabet-universe-backend.service** |
 | Database | RDS PostgreSQL **alphabet-lab-postgres** |
 | Media | S3 bucket **wordmotion-topic-images** |
+| Định tuyến S3 | S3 Gateway Endpoint **alphabet-lab-s3-gateway**, `vpce-01b53ae0f9f90ca02`, service `com.amazonaws.us-east-1.s3`, liên kết **alphabet-lab-public-rt** |
 | API HTTPS | CloudFront distribution của dự án |
 | Danh tính | Cognito User Pool và App Client đang cấu hình cho ứng dụng |
 
 #### Hồ sơ cần đối chiếu
-
 Mở repository/commit đã bàn giao và lịch sử deployment hiện có. Với frontend, Amplify thể hiện branch, commit và trạng thái deployment. Với backend, dùng thông tin phiên bản JAR hoặc biên bản triển khai nhóm đã lưu nếu có. Chỉ ghi một commit là bản đang chạy khi hồ sơ tương ứng xác nhận được.
 
 ![Phiên bản và lịch sử triển khai](img/workshop/5.2-deployment-record.png)
@@ -109,7 +105,6 @@ Mở repository/commit đã bàn giao và lịch sử deployment hiện có. V�
 *Hình 5.2.1. Phiên bản và lịch sử triển khai*
 
 #### Chuẩn bị chụp ảnh
-
 Dùng quyền xem tài nguyên đã được nhóm cấp. Lập danh sách người phụ trách chụp AWS Console, màn hình sản phẩm, dữ liệu và email cảnh báo. Các trang con phía sau chỉ dẫn đúng màn hình cần mở; thông tin mật được che trong bản chia sẻ.
 
 Các số lượng bản ghi, thời điểm nhận thư và trạng thái tài nguyên được lấy từ ảnh thực tế của nhóm, thay vì điền theo ví dụ.
@@ -133,7 +128,6 @@ Hạ tầng backend được triển khai trong VPC tại **us-east-1**. Các tr
 #### 5.3.1. VPC, subnet, định tuyến và Security Group
 
 ##### Cấu hình đã triển khai
-
 VPC **alphabet-lab-vpc** có CIDR **10.20.0.0/16**. Backend ở public subnet **10.20.1.0/24**; DB subnet group dùng **10.20.11.0/24** và **10.20.13.0/24** ở hai AZ. EC2 và RDS liên lạc bằng định tuyến nội bộ VPC.
 
 ![VPC và subnet hiện có](img/workshop/5.3.1-vpc-map.png)
@@ -141,23 +135,42 @@ VPC **alphabet-lab-vpc** có CIDR **10.20.0.0/16**. Backend ở public subnet **
 *Hình 5.3.1.1. VPC và subnet hiện có*
 
 ##### Minh chứng định tuyến
+Route table **alphabet-lab-public-rt** (`rtb-0ce5ea8f37411563e`) liên kết với subnet **alphabet-lab-public-a** (`subnet-014548b8caf45704a`). Nhóm đã đối chiếu ba route có trạng thái **Active**:
 
-Mở **VPC → Route tables**, chọn bảng đang liên kết với public subnet, xem Routes và Subnet associations. Ảnh cần thấy route Internet qua IGW của public subnet. Sau đó xem bảng liên kết với các private DB subnet để thể hiện đường đi nội bộ. Ghi tên/ID theo Console đang sử dụng.
+| Destination | Target |
+|---|---|
+| `10.20.0.0/16` | `local` |
+| `0.0.0.0/0` | `igw-05cdafdf3f08caf9a` |
+| `pl-63a5400a` — prefix list S3 | `vpce-01b53ae0f9f90ca02` |
 
-![Các bảng định tuyến đang sử dụng](img/workshop/5.3.1-routes.png)
+Mở **VPC → Route tables → alphabet-lab-public-rt → Routes** để chụp đúng ba route và trạng thái hiện tại. Giữ nguyên route Internet Gateway.
 
-*Hình 5.3.1.2. Các bảng định tuyến đang sử dụng*
+![Route table public có route S3 Gateway Endpoint](img/workshop/5.3.1-routes.png)
+
+*Hình 5.3.1.2. Các route của alphabet-lab-public-rt*
 
 ##### Minh chứng quyền kết nối
-
 Mở **EC2 → Security Groups → Inbound rules** của backend và RDS. Ghi rõ nguồn và port trong ảnh. Cấu hình backend đã được ghi nhận có **TCP 8080 từ 0.0.0.0/0** và không mở SSH 22. RDS dùng port **5432**; ảnh của SG database thể hiện nguồn được cấp quyền thực tế.
 
 ![Inbound rules thực tế](img/workshop/5.3.1-security-groups.png)
 
 *Hình 5.3.1.3. Inbound rules thực tế*
 
-##### Ý nghĩa trong dự án
+##### S3 Gateway Endpoint
 
+Ngày **30/11/2026**, nhóm đã tạo **alphabet-lab-s3-gateway**, ID `vpce-01b53ae0f9f90ca02`, trong VPC **alphabet-lab-vpc**. Endpoint dùng dịch vụ `com.amazonaws.us-east-1.s3`, loại **Gateway**, trạng thái **Available** (Console tiếng Pháp: **Disponible**), policy **Full access** và liên kết với **alphabet-lab-public-rt**. IAM và bucket policy hiện có vẫn kiểm soát quyền truy cập S3.
+
+Route prefix list S3 chuyển kết nối EC2 tới S3 cùng Region qua gateway endpoint. Endpoint không yêu cầu NAT Gateway và không có phí sử dụng riêng; phí storage và request S3 vẫn áp dụng. Trình duyệt tiếp tục tải ảnh/audio trực tiếp bằng presigned URL.
+
+Nhóm đã upload ảnh chủ đề qua Admin/backend và xác nhận object mới `topic-images/41a65432-b3c3-4563-93d2-9d389884ccf5.jpg`, cập nhật lúc **15:41:44 ngày 30/11/2026 (UTC+7)**, chứa đúng ảnh đã chọn. Đây là kiểm thử upload và nội dung object; không thay thế kiểm thử hiển thị ảnh hoặc phát audio trên website.
+
+Mở **VPC → Endpoints → alphabet-lab-s3-gateway → Details**; chụp tên, ID, service, loại Gateway, VPC và trạng thái hiện tại.
+
+![S3 Gateway Endpoint trong alphabet-lab-vpc](img/workshop/5.3.1-s3-vpc-endpoint.png)
+
+*Hình 5.3.1.4. S3 Gateway Endpoint alphabet-lab-s3-gateway.*
+
+##### Ý nghĩa trong dự án
 Public subnet phục vụ kết nối API origin và outbound của EC2; database đặt private. Sơ đồ và báo cáo cần giữ đúng đường truy cập trực tiếp 8080 nếu nó vẫn tồn tại, cùng phạm vi bảo vệ thực tế của WAF.
 
 <a id="ws-5-3-2"></a>
@@ -260,7 +273,6 @@ RDS lưu tài khoản local, nội dung học, phiên chơi, từng lần trả 
 #### 5.4.2. Ảnh, âm thanh S3 và Polly
 
 ##### Media của ứng dụng
-
 S3 bucket **wordmotion-topic-images** lưu ảnh ở prefix **topic-images/** và MP3 ở **vocabulary-audio/**. Backend cấp đường dẫn tải ký sẵn có hiệu lực **15 phút**; trình duyệt tải media trực tiếp từ S3.
 
 Mở **S3 → Buckets → wordmotion-topic-images → Objects**. Chụp object thật trong hai prefix ứng dụng và thông tin định dạng/kích thước phù hợp. Prefix **audio/** chứa file thử không được dùng làm bằng chứng cho luồng audio của ứng dụng.
@@ -269,8 +281,9 @@ Mở **S3 → Buckets → wordmotion-topic-images → Objects**. Chụp object t
 
 *Hình 5.4.2.1. Ảnh và MP3 ứng dụng trên S3*
 
-##### Phát âm đã tích hợp
+Backend upload ảnh/MP3 tới S3 cùng Region qua **alphabet-lab-s3-gateway**, theo route prefix list S3 của **alphabet-lab-public-rt**. Trình duyệt nhận presigned URL rồi tải file trực tiếp từ S3; không đi qua gateway endpoint của VPC.
 
+##### Phát âm đã tích hợp
 Backend sử dụng Polly **Joanna**, engine **Standard**, định dạng **MP3** để tạo phát âm tiếng Anh. MP3 được lưu trên S3 và dùng lại khi người học nhấn icon âm thanh.
 
 Minh chứng phần này gồm cấu hình giọng/engine trong code đang bàn giao và màn hình học/game đang có icon audio. Có thể đối chiếu Network của một file MP3 đã có; che query ký sẵn và không chia sẻ URL còn hiệu lực.
@@ -280,7 +293,6 @@ Minh chứng phần này gồm cấu hình giọng/engine trong code đang bàn 
 *Hình 5.4.2.2. Cấu hình Polly và phát âm trong sản phẩm*
 
 ##### Ý nghĩa trong dự án
-
 Polly cung cấp phát âm; S3 phân phối file đã tạo. Mỗi lần nghe sử dụng media của đúng từ vựng. Ảnh chụp chứng minh tích hợp và vị trí lưu file; việc nghe thực tế được ghi nhận theo kết quả kiểm thử của nhóm.
 
 <a id="ws-5-4-3"></a>
@@ -850,7 +862,19 @@ Thứ tự dưới đây là **thứ tự chụp ảnh**, không phải quy trì
 
 *Hình 5.8.13. AWS IAM: vị trí xóa — chưa thực thi*
 
-##### 14. Amazon VPC
+##### 14. S3 Gateway Endpoint
+
+**Tài nguyên:** alphabet-lab-s3-gateway (`vpce-01b53ae0f9f90ca02`), VPC alphabet-lab-vpc. **Region:** us-east-1.
+
+**Đường mở trang/menu:** VPC → Endpoints → chọn endpoint → mở menu Actions.
+
+**Điểm dừng:** Chụp tên/ID endpoint và vị trí mục **Delete VPC endpoints** trong menu. Chỉ mở menu; không chọn mục xóa, không mở hộp xác nhận và không gỡ liên kết route table. Thứ tự mục là thứ tự chụp ảnh.
+
+![Hình 5.8.14. S3 Gateway Endpoint: vị trí xóa — chưa thực thi](img/workshop/5.8-cleanup-vpc-endpoint.png)
+
+*Hình 5.8.14. S3 Gateway Endpoint: vị trí xóa — chưa thực thi*
+
+##### 15. Amazon VPC
 
 **Tài nguyên:** alphabet-lab-vpc. **Region:** us-east-1.
 
@@ -860,6 +884,7 @@ Thứ tự dưới đây là **thứ tự chụp ảnh**, không phải quy trì
 
 Đối chiếu vị trí chức năng trong [Amazon VPC — AWS](https://docs.aws.amazon.com/vpc/latest/userguide/delete-vpc.html).
 
-![Hình 5.8.14. Amazon VPC: vị trí xóa — chưa thực thi](img/workshop/5.8-cleanup-vpc.png)
+![Hình 5.8.15. Amazon VPC: vị trí xóa — chưa thực thi](img/workshop/5.8-cleanup-vpc.png)
 
-*Hình 5.8.14. Amazon VPC: vị trí xóa — chưa thực thi*
+*Hình 5.8.15. Amazon VPC: vị trí xóa — chưa thực thi*
+

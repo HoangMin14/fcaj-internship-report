@@ -4,7 +4,7 @@
 
 ## Tên ảnh và chỗ lưu
 
-Lưu tại `D:\AWS\report\static\img\workshop\`. Hai bản ngôn ngữ dùng chung 14 ảnh.
+Lưu tại `D:\AWS\report\static\img\workshop\`. Hai bản ngôn ngữ dùng chung 15 ảnh.
 
 | STT | Dịch vụ | Tên ảnh chính xác |
 |---|---|---|
@@ -21,7 +21,8 @@ Lưu tại `D:\AWS\report\static\img\workshop\`. Hai bản ngôn ngữ dùng chu
 | 11 | Amazon SNS | `5.8-cleanup-sns.png` |
 | 12 | AWS CloudTrail | `5.8-cleanup-cloudtrail.png` |
 | 13 | AWS IAM | `5.8-cleanup-iam.png` |
-| 14 | Amazon VPC | `5.8-cleanup-vpc.png` |
+| 14 | S3 Gateway Endpoint | `5.8-cleanup-vpc-endpoint.png` |
+| 15 | Amazon VPC | `5.8-cleanup-vpc.png` |
 
 ### Phạm vi: chỉ chụp vị trí xóa
 
@@ -202,7 +203,16 @@ Thứ tự dưới đây là **thứ tự chụp ảnh**, không phải quy trì
 
 **Tên ảnh cần lưu:** `5.8-cleanup-iam.png`.
 
-#### 14. Amazon VPC
+#### 14. S3 Gateway Endpoint
+
+**Tài nguyên:** alphabet-lab-s3-gateway (`vpce-01b53ae0f9f90ca02`), VPC alphabet-lab-vpc. **Region:** us-east-1.
+
+**Đường mở trang/menu:** VPC → Endpoints → chọn endpoint → mở menu Actions.
+
+**Điểm dừng:** Chụp tên/ID endpoint và vị trí mục **Delete VPC endpoints** trong menu. Chỉ mở menu; không chọn mục xóa, không mở hộp xác nhận và không gỡ liên kết route table. Thứ tự mục là thứ tự chụp ảnh.
+
+
+#### 15. Amazon VPC
 
 **Tài nguyên:** alphabet-lab-vpc. **Region:** us-east-1.
 

@@ -24,7 +24,7 @@ Các chương được tổ chức theo thành phần của hệ thống. Tại 
 - [5.8. Clean up tài nguyên]({{< relref "5-Workshop/5.8-cleanup" >}})
 
 ### Bộ minh chứng
-Workshop có **23 trang cho mỗi ngôn ngữ**, dùng chung **48 vị trí ảnh**. Ảnh lấy từ AWS Console, màn hình sản phẩm, dữ liệu RDS và hồ sơ vận hành/kiểm thử thật. Khi ảnh được bổ sung, nhóm rà lại thông số và chú thích để khớp đúng trạng thái đã chụp.
+Workshop có **23 trang cho mỗi ngôn ngữ**, dùng chung **50 vị trí ảnh**. Ảnh lấy từ AWS Console, màn hình sản phẩm, dữ liệu RDS và hồ sơ vận hành/kiểm thử thật. Khi ảnh được bổ sung, nhóm rà lại thông số và chú thích để khớp đúng trạng thái đã chụp.
 
 Các phần chưa có ảnh vẫn được hiển thị vị trí chờ. Cấu hình backup, WAF Monitor và lịch sử test được mô tả theo đúng phạm vi bằng chứng hiện có.
 

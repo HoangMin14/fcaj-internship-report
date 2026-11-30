@@ -15,6 +15,7 @@ translationKey: "workshop-5-2"
 | Backend service | **alphabet-universe-backend.service** |
 | Database | RDS PostgreSQL **alphabet-lab-postgres** |
 | Media | S3 **wordmotion-topic-images** |
+| S3 routing | S3 Gateway Endpoint **alphabet-lab-s3-gateway**, `vpce-01b53ae0f9f90ca02`, service `com.amazonaws.us-east-1.s3`, associated with **alphabet-lab-public-rt** |
 | HTTPS API | The project's CloudFront distribution |
 | Identity | The User Pool/App Client configured for the application |
 

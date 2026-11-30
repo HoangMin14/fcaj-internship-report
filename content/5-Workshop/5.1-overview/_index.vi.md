@@ -14,6 +14,8 @@ Frontend sử dụng TypeScript và CSS được hosting bằng Amplify; CloudFr
 
 {{< workshop-image file="5.1-architecture.png" alt="Kiến trúc Alphabet Universe đã triển khai" caption="Hình 5.1.1. Kiến trúc Alphabet Universe đã triển khai" >}}
 
+EC2 truy cập S3 cùng Region qua **S3 Gateway Endpoint alphabet-lab-s3-gateway**, liên kết với public route table. Trình duyệt tải media trực tiếp bằng presigned URL; luồng này khác với kết nối EC2–S3.
+
 ### Phạm vi minh chứng
 - Hạ tầng backend tại **us-east-1**; Amplify được quản lý tại **ap-southeast-2**.
 - Hai vai trò **Learner** và **Admin**; dữ liệu học/game được lưu trên RDS.

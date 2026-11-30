@@ -43,6 +43,8 @@ Amplify is managed in **ap-southeast-2 — Sydney**; the backend and RDS are in 
 
 Google is a federated identity provider through Cognito. Merriam-Webster supports IPA lookup in vocabulary administration. Replacing Supabase with RDS requires acceptance checks on migrated data and backend connectivity before retiring the old database.
 
+EC2-to-S3 traffic in us-east-1 uses **alphabet-lab-s3-gateway** (`vpce-01b53ae0f9f90ca02`), associated with **alphabet-lab-public-rt**. The active route is `pl-63a5400a → vpce-01b53ae0f9f90ca02`. Browser media downloads continue to use presigned URLs directly to S3.
+
 ### 2.3. Game modes
 
 | Mode | Eligibility and behaviour | Rewards |

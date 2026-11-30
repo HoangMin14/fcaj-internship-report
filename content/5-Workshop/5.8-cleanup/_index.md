@@ -186,7 +186,17 @@ Control reference: [AWS IAM — AWS](https://docs.aws.amazon.com/IAM/latest/User
 
 {{< workshop-image file="5.8-cleanup-iam.png" alt="Figure 5.8.13. AWS IAM: deletion control — not executed" caption="Figure 5.8.13. AWS IAM: deletion control — not executed" >}}
 
-#### 14. Amazon VPC
+#### 14. S3 Gateway Endpoint
+
+**Resource:** alphabet-lab-s3-gateway (`vpce-01b53ae0f9f90ca02`), VPC alphabet-lab-vpc. **Region:** us-east-1.
+
+**Page/menu navigation:** VPC → Endpoints → select the endpoint → open Actions.
+
+**Stop point:** Capture the endpoint name/ID and the **Delete VPC endpoints** menu entry. Open the menu only; do not select the deletion action, open a confirmation dialog, or remove route-table associations. Section numbering is the screenshot order.
+
+{{< workshop-image file="5.8-cleanup-vpc-endpoint.png" alt="Figure 5.8.14. S3 Gateway Endpoint: deletion control — not executed" caption="Figure 5.8.14. S3 Gateway Endpoint: deletion control — not executed" >}}
+
+#### 15. Amazon VPC
 
 **Resource:** alphabet-lab-vpc. **Region:** us-east-1.
 
@@ -196,5 +206,5 @@ Control reference: [AWS IAM — AWS](https://docs.aws.amazon.com/IAM/latest/User
 
 Control reference: [Amazon VPC — AWS](https://docs.aws.amazon.com/vpc/latest/userguide/delete-vpc.html).
 
-{{< workshop-image file="5.8-cleanup-vpc.png" alt="Figure 5.8.14. Amazon VPC: deletion control — not executed" caption="Figure 5.8.14. Amazon VPC: deletion control — not executed" >}}
+{{< workshop-image file="5.8-cleanup-vpc.png" alt="Figure 5.8.15. Amazon VPC: deletion control — not executed" caption="Figure 5.8.15. Amazon VPC: deletion control — not executed" >}}
 

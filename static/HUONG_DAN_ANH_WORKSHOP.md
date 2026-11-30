@@ -1,6 +1,6 @@
 # Hướng dẫn chụp ảnh Workshop Alphabet Universe
 
-**Cập nhật:** 27/11/2026. Bộ ảnh gồm **48 vị trí** dùng chung cho hai bản ngôn ngữ.
+**Cập nhật:** 30/11/2026. Bộ ảnh gồm **50 vị trí** dùng chung cho hai bản ngôn ngữ.
 
 ## 1. Bộ ba file gửi nhóm
 
@@ -45,7 +45,7 @@ Chỉ cần một bộ ảnh cho cả hai ngôn ngữ. Dùng đúng filename và
 
 ## 3. Trình tự chụp và bàn giao
 
-1. Chia nhau các dòng trong bảng 48 ảnh; mở mục tương ứng trong bản Workshop để đọc bối cảnh.
+1. Chia nhau các dòng trong bảng 50 ảnh; mở mục tương ứng trong bản Workshop để đọc bối cảnh.
 2. Chọn đúng account, Region và tài nguyên của dự án. Amplify ở **ap-southeast-2**; backend/RDS ở **us-east-1**; CloudFront và WAF cho distribution dùng phạm vi **Global**.
 3. Mở trang Console, giao diện hoặc hồ sơ đã có theo bảng. Với lịch sử game, audit, alarm, email và kiểm thử lỗi, dùng dữ liệu/bản ghi thực tế.
 4. Chụp đủ tên tài nguyên hoặc mã bản ghi, trạng thái/kết quả và thời điểm liên quan. Có thể ghép hai view cùng tài nguyên vào một PNG khi cần.
@@ -53,60 +53,62 @@ Chỉ cần một bộ ảnh cho cả hai ngôn ngữ. Dùng đúng filename và
 6. Thêm ảnh vào thư mục nguồn rồi build/cập nhật website; hai bản Markdown độc lập nhận ảnh khi có đúng cây thư mục ở phần 2.
 7. Kiểm tra ảnh và chú thích trên cả hai ngôn ngữ trước khi gửi hoặc nộp.
 
-## 4. Danh sách đầy đủ 48 ảnh
+## 4. Danh sách đầy đủ 50 ảnh
 
 | STT | Mục Workshop | Tên file chính xác | Màn hình/hồ sơ cần chụp và điểm dừng |
 |---|---|---|---|
 | 1 | 5.1 | `5.1-architecture.png` | **Kiến trúc Alphabet Universe đã triển khai.** Xuất PNG từ sơ đồ hiện tại của nhóm; thấy Amplify, CloudFront/WAF, EC2, RDS, auth/media và vận hành. |
 | 2 | 5.2 | `5.2-deployment-record.png` | **Phiên bản và lịch sử triển khai.** Amplify deployment history hoặc hồ sơ commit/release nhóm đã lưu, có tên app/branch/commit và thời điểm. |
 | 3 | 5.3.1 | `5.3.1-vpc-map.png` | **VPC và subnet hiện có.** VPC → Resource map/Subnets: chọn alphabet-lab-vpc, chụp CIDR và AZ của ba subnet. |
-| 4 | 5.3.1 | `5.3.1-routes.png` | **Các bảng định tuyến đang sử dụng.** VPC → Route tables → Routes/associations của public và private subnet; chỉ xem và chụp. |
+| 4 | 5.3.1 | `5.3.1-routes.png` | **Public route table sau khi thêm endpoint.** Chụp alphabet-lab-public-rt với ba route Active: local, IGW và pl-63a5400a → vpce-01b53ae0f9f90ca02. Ghi đè ảnh route cũ. |
 | 5 | 5.3.1 | `5.3.1-security-groups.png` | **Inbound rules thực tế.** Security Groups backend/RDS → Inbound rules, thấy port và source; giữ nguyên giá trị thực tế. |
-| 6 | 5.3.2 | `5.3.2-role-policy.png` | **Quyền IAM đã cấp cho backend.** IAM role hiện có → Permissions; chụp policy và Action/Resource liên quan. |
-| 7 | 5.3.3 | `5.3.3-ec2-ebs.png` | **EC2 và EBS của dự án.** EC2 Details/Storage và EBS volume: type, subnet, role, dung lượng, mã hóa. |
-| 8 | 5.3.3 | `5.3.3-ssm-session.png` | **SSM node và lịch sử phiên.** Systems Manager Managed nodes và Session history hiện có, thấy instance/status/thời gian. |
-| 9 | 5.4.1 | `5.4.1-rds-private.png` | **Cấu hình RDS đang sử dụng.** RDS → database hiện có → Connectivity & security và Configuration; thấy Single-AZ, private, class, storage và subnet group. |
-| 10 | 5.4.1 | `5.4.1-schema.png` | **Schema của database ứng dụng.** Mở sơ đồ schema/danh sách bảng RDS trong công cụ DB hiện có; dùng view hoặc SELECT chỉ đọc, không chỉnh schema. |
-| 11 | 5.4.2 | `5.4.2-s3-objects.png` | **Ảnh và MP3 ứng dụng trên S3.** S3 → bucket media → Objects; chụp topic-images/ và vocabulary-audio/ cùng object thật, không dùng audio/apple.mp3 thử nghiệm. |
-| 12 | 5.4.2 | `5.4.2-polly.png` | **Cấu hình Polly và phát âm trong sản phẩm.** Chụp code cấu hình Joanna/Standard/MP3 của bản bàn giao và icon phát âm trên màn hình đã hoàn thành; có thể ghép ảnh. Không cần tổng hợp âm thanh mới trên Console. |
-| 13 | 5.4.3 | `5.4.3-app-client.png` | **App Client và OAuth của dự án.** Cognito → App Client hiện có → managed login/Hosted UI; thấy callback, sign-out, grant và scopes, che secret. |
-| 14 | 5.4.3 | `5.4.3-google-provider.png` | **Google provider đã liên kết.** Cognito → Google provider → mapping và provider association của App Client; không hiển thị client secret. |
-| 15 | 5.5.1 | `5.5.1-service.png` | **Backend đang chạy bằng systemd.** Dùng ảnh vận hành đã lưu hoặc đọc systemctl status/journalctl trong phiên quản trị hiện có; chụp service active và log liên quan, che dữ liệu nhạy cảm. |
-| 16 | 5.5.1 | `5.5.1-swagger.png` | **Danh sách API của backend triển khai.** Mở Swagger qua domain API của dự án, chụp nhóm endpoint và server URL phù hợp; không chụp token/Authorize. |
-| 17 | 5.5.2 | `5.5.2-origin.png` | **CloudFront origin của API.** CloudFront → API distribution → Origins; chụp origin và HTTP:8080 hiện tại, không vào thao tác lưu thay đổi. |
-| 18 | 5.5.2 | `5.5.2-behavior.png` | **Behavior API không cache.** CloudFront → Behaviors → xem chi tiết; chụp CachingDisabled, AllViewer, protocol và allowed methods thực tế. |
-| 19 | 5.5.2 | `5.5.2-waf.png` | **WAF association và chế độ Monitor.** WAF scope CloudFront (Global) → Web ACL hiện có; chụp resource association cùng Monitor/Count actions. Không đổi sang Block để tạo minh chứng. |
-| 20 | 5.5.3 | `5.5.3-amplify.png` | **Amplify deployment từ GitHub main.** Amplify ở Sydney → english-learn-game-FE → main → deployment history; chụp Deployed và commit/domain hiện có, không redeploy. |
-| 21 | 5.5.3 | `5.5.3-callbacks.png` | **Đối chiếu domain và callback đăng nhập.** Ghép view domain Amplify, callback/sign-out Cognito và phần allowlist không bí mật của backend; bổ sung ảnh kết quả Google login đã lưu nếu có. |
-| 22 | 5.6.1 | `5.6.1-sns.png` | **SNS topic và email subscription.** SNS → AU-LAB-EC2-Alerts → Subscriptions; chụp EMAIL Confirmed, che địa chỉ nhận. Không publish tin mới. |
-| 23 | 5.6.1 | `5.6.1-alarms.png` | **Alarm và lịch sử gửi SNS.** CloudWatch → 3 alarm EC2; chụp ngưỡng và History CPU/RAM có action gửi SNS. Nếu lịch sử đã hết thời hạn, dùng ảnh/bản ghi nhóm đã lưu và ghi thời điểm của ảnh. |
-| 24 | 5.6.1 | `5.6.1-email.png` | **Email cảnh báo đã nhận.** Hộp thư của thành viên nhận SNS → thư cảnh báo đã nhận; chụp tên alarm, timestamp và state, che email cá nhân. |
-| 25 | 5.6.2 | `5.6.2-event-history.png` | **Tra cứu management events trên CloudTrail.** CloudTrail → Event history; chụp một hoạt động quản trị đã có, kèm Region, khoảng thời gian và chi tiết cần thiết, che identity khi chia sẻ. |
-| 26 | 5.6.2 | `5.6.2-trail-s3.png` | **Trail và log đã giao vào S3.** CloudTrail → alphabetuniverse-audit-trail → cấu hình logging/selectors, rồi bucket log → object hiện có. Có thể ghép hai view; không tạo Trail hay thao tác AWS mới để phát sinh log. |
-| 27 | 5.6.3 | `5.6.3-backup-settings.png` | **Cấu hình backup RDS hiện tại.** RDS → database → Maintenance & backups/Configuration; chụp retention 1 ngày và deletion protection theo trạng thái thực tế, không chỉnh cấu hình. |
-| 28 | 5.6.3 | `5.6.3-available-backups.png` | **Danh sách backup đang có.** RDS → Automated backups/Snapshots của database; chụp bản sao hiện có hoặc trạng thái trống. Không tạo snapshot/restore chỉ để có ảnh. |
-| 29 | 5.7.1 | `5.7.1-learning.png` | **Màn hình học của sản phẩm.** Web đã deploy → Learner → topic có dữ liệu → màn hình học; chụp ảnh/từ/nghĩa/icon âm thanh và tiến độ hiện có. |
-| 30 | 5.7.1 | `5.7.1-game-history.png` | **Phiên chơi và kết quả đã lưu.** Web → lịch sử/chi tiết phiên đã có; thấy sessionId, mode, status, điểm và attempts. Có thể ghép màn hình game đã lưu; không tạo phiên mới chỉ để chụp. |
-| 31 | 5.7.1 | `5.7.1-rds-data.png` | **Dữ liệu RDS khớp với phiên trên giao diện.** Công cụ DB → SELECT/view game_sessions và session_attempts cùng sessionId ở ảnh giao diện; thêm điểm/tiến độ liên quan nếu minh chứng nội dung đó; che dữ liệu cá nhân. |
-| 32 | 5.7.1 | `5.7.1-admin-audit.png` | **Lịch sử thay đổi cấu hình của Admin.** Web Admin → config và audit của một thay đổi đã có; đối chiếu game_config_audits bằng view chỉ đọc. Chụp before/after, actor, time theo dữ liệu thực tế. |
-| 33 | 5.7.2 | `5.7.2-unauthorised.png` | **Kết quả 401 trong hồ sơ kiểm thử.** Dùng ảnh/bản ghi API bảo vệ thiếu/sai JWT đã có; thể hiện method, endpoint, status và response, che token/cookie. Nếu chưa có ảnh, để vị trí chờ bổ sung. |
-| 34 | 5.7.2 | `5.7.2-forbidden.png` | **Kết quả 403 trong hồ sơ kiểm thử.** Dùng ảnh/bản ghi Learner gọi Admin hoặc local BLOCKED gọi API nghiệp vụ đã có; ghi đúng điều kiện. Không đổi role hay khóa tài khoản thật để lấy ảnh. |
-| 35 | 5.8 | `5.8-cleanup-amplify.png` | **AWS Amplify: chỉ chụp vị trí xóa.** Amplify → app → App settings → General settings. Mở trang General settings của app và chụp tên app cùng khu vực Delete app. Chỉ nhìn nút, không nhấn. |
-| 36 | 5.8 | `5.8-cleanup-cloudfront.png` | **Amazon CloudFront: chỉ chụp vị trí xóa.** CloudFront → Distributions → chọn distribution. Chọn đúng distribution để chụp tên/ID, trạng thái và nút Delete. Nếu Delete bị mờ, giữ nguyên. Không nhấn Disable để mở khóa Delete. |
-| 37 | 5.8 | `5.8-cleanup-waf.png` | **AWS WAF: chỉ chụp vị trí xóa.** WAF → Resources & protection packs (web ACLs) / Web ACLs → chọn Web ACL. Chụp Web ACL, association và vị trí Delete/thùng rác nếu Console hiển thị. Không bấm biểu tượng và không Disassociate tài nguyên để chuẩn bị xóa. |
-| 38 | 5.8 | `5.8-cleanup-ec2.png` | **Amazon EC2: chỉ chụp vị trí xóa.** EC2 → Instances → chọn instance → mở menu Instance state. Chỉ mở menu Instance state, chụp tên/ID, state và dòng Terminate (delete) instance. Không chọn dòng đó; không Stop hoặc Reboot instance. |
-| 39 | 5.8 | `5.8-cleanup-ebs.png` | **Amazon EBS: chỉ chụp vị trí xóa.** EC2 → Volumes → chọn volume → mở menu Actions. Đối chiếu volume ID với EC2 rồi chụp state/attachment và dòng Delete volume. Volume đang gắn có thể làm nút bị mờ; không Detach để chụp. |
-| 40 | 5.8 | `5.8-cleanup-rds.png` | **Amazon RDS: chỉ chụp vị trí xóa.** RDS → Databases → chọn DB → mở menu Actions. Chụp DB identifier/status và vị trí Delete. Giữ nguyên Deletion protection. Không vào Modify để tắt bảo vệ, không tạo snapshot và không nhập xác nhận xóa. |
-| 41 | 5.8 | `5.8-cleanup-s3-media.png` | **Amazon S3 — media: chỉ chụp vị trí xóa.** S3 → Buckets → chọn bucket media. Chụp bucket name và nút Delete trên trang danh sách. Không bấm Delete, không Empty bucket và không xóa object/version bên trong. |
-| 42 | 5.8 | `5.8-cleanup-s3-logs.png` | **Amazon S3 — CloudTrail logs: chỉ chụp vị trí xóa.** S3 → Buckets → chọn bucket log. Đối chiếu tên bucket với Trail trước khi chụp nút Delete. Giữ toàn bộ log; không Empty, không thay lifecycle và không xóa bucket. |
-| 43 | 5.8 | `5.8-cleanup-cognito.png` | **Amazon Cognito: chỉ chụp vị trí xóa.** Cognito → User pools → pool của dự án → Settings / User pool security. Chụp nhận diện User Pool, vị trí Delete user pool nếu có và trạng thái bảo vệ hiện tại. Không bấm Delete, không tắt Deletion protection, không xóa user hoặc App Client. |
-| 44 | 5.8 | `5.8-cleanup-cloudwatch.png` | **Amazon CloudWatch: chỉ chụp vị trí xóa.** CloudWatch → Alarms → All alarms → chọn alarm → mở menu Actions. Chụp tên alarm, state và dòng Delete. Không chọn Delete, không Disable actions, không đổi ngưỡng hoặc ép trạng thái alarm. |
-| 45 | 5.8 | `5.8-cleanup-sns.png` | **Amazon SNS: chỉ chụp vị trí xóa.** SNS → Topics → chọn topic. Chụp topic name/ARN và nút Delete. Không nhấn Delete topic/subscription và không Publish tin nhắn để lấy ảnh. |
-| 46 | 5.8 | `5.8-cleanup-cloudtrail.png` | **AWS CloudTrail: chỉ chụp vị trí xóa.** CloudTrail → Trails → mở Trail. Chụp tên Trail, trạng thái logging và vị trí nút Delete. Không bấm Delete, không Stop logging, không sửa event selectors. |
-| 47 | 5.8 | `5.8-cleanup-iam.png` | **AWS IAM: chỉ chụp vị trí xóa.** IAM → Roles → tìm và chọn role. Chụp role name và nút Delete trong danh sách Roles. Không bấm Delete, không gỡ policy/instance profile và không revoke session. |
-| 48 | 5.8 | `5.8-cleanup-vpc.png` | **Amazon VPC: chỉ chụp vị trí xóa.** VPC → Your VPCs → chọn VPC → mở menu Actions. Chụp VPC name/ID, CIDR và dòng Delete VPC. Không chọn Delete VPC; không xóa subnet, SG, route table, ENI hoặc tháo Internet Gateway. |
+| 6 | 5.3.1 | `5.3.1-s3-vpc-endpoint.png` | **S3 Gateway Endpoint đã triển khai.** VPC → Endpoints → alphabet-lab-s3-gateway → Details: tên/ID, service com.amazonaws.us-east-1.s3, Gateway, Available/Disponible và đúng VPC. |
+| 7 | 5.3.2 | `5.3.2-role-policy.png` | **Quyền IAM đã cấp cho backend.** IAM role hiện có → Permissions; chụp policy và Action/Resource liên quan. |
+| 8 | 5.3.3 | `5.3.3-ec2-ebs.png` | **EC2 và EBS của dự án.** EC2 Details/Storage và EBS volume: type, subnet, role, dung lượng, mã hóa. |
+| 9 | 5.3.3 | `5.3.3-ssm-session.png` | **SSM node và lịch sử phiên.** Systems Manager Managed nodes và Session history hiện có, thấy instance/status/thời gian. |
+| 10 | 5.4.1 | `5.4.1-rds-private.png` | **Cấu hình RDS đang sử dụng.** RDS → database hiện có → Connectivity & security và Configuration; thấy Single-AZ, private, class, storage và subnet group. |
+| 11 | 5.4.1 | `5.4.1-schema.png` | **Schema của database ứng dụng.** Mở sơ đồ schema/danh sách bảng RDS trong công cụ DB hiện có; dùng view hoặc SELECT chỉ đọc, không chỉnh schema. |
+| 12 | 5.4.2 | `5.4.2-s3-objects.png` | **Ảnh và MP3 ứng dụng trên S3.** S3 → bucket media → Objects; chụp topic-images/ và vocabulary-audio/ cùng object thật, không dùng audio/apple.mp3 thử nghiệm. |
+| 13 | 5.4.2 | `5.4.2-polly.png` | **Cấu hình Polly và phát âm trong sản phẩm.** Chụp code cấu hình Joanna/Standard/MP3 của bản bàn giao và icon phát âm trên màn hình đã hoàn thành; có thể ghép ảnh. Không cần tổng hợp âm thanh mới trên Console. |
+| 14 | 5.4.3 | `5.4.3-app-client.png` | **App Client và OAuth của dự án.** Cognito → App Client hiện có → managed login/Hosted UI; thấy callback, sign-out, grant và scopes, che secret. |
+| 15 | 5.4.3 | `5.4.3-google-provider.png` | **Google provider đã liên kết.** Cognito → Google provider → mapping và provider association của App Client; không hiển thị client secret. |
+| 16 | 5.5.1 | `5.5.1-service.png` | **Backend đang chạy bằng systemd.** Dùng ảnh vận hành đã lưu hoặc đọc systemctl status/journalctl trong phiên quản trị hiện có; chụp service active và log liên quan, che dữ liệu nhạy cảm. |
+| 17 | 5.5.1 | `5.5.1-swagger.png` | **Danh sách API của backend triển khai.** Mở Swagger qua domain API của dự án, chụp nhóm endpoint và server URL phù hợp; không chụp token/Authorize. |
+| 18 | 5.5.2 | `5.5.2-origin.png` | **CloudFront origin của API.** CloudFront → API distribution → Origins; chụp origin và HTTP:8080 hiện tại, không vào thao tác lưu thay đổi. |
+| 19 | 5.5.2 | `5.5.2-behavior.png` | **Behavior API không cache.** CloudFront → Behaviors → xem chi tiết; chụp CachingDisabled, AllViewer, protocol và allowed methods thực tế. |
+| 20 | 5.5.2 | `5.5.2-waf.png` | **WAF association và chế độ Monitor.** WAF scope CloudFront (Global) → Web ACL hiện có; chụp resource association cùng Monitor/Count actions. Không đổi sang Block để tạo minh chứng. |
+| 21 | 5.5.3 | `5.5.3-amplify.png` | **Amplify deployment từ GitHub main.** Amplify ở Sydney → english-learn-game-FE → main → deployment history; chụp Deployed và commit/domain hiện có, không redeploy. |
+| 22 | 5.5.3 | `5.5.3-callbacks.png` | **Đối chiếu domain và callback đăng nhập.** Ghép view domain Amplify, callback/sign-out Cognito và phần allowlist không bí mật của backend; bổ sung ảnh kết quả Google login đã lưu nếu có. |
+| 23 | 5.6.1 | `5.6.1-sns.png` | **SNS topic và email subscription.** SNS → AU-LAB-EC2-Alerts → Subscriptions; chụp EMAIL Confirmed, che địa chỉ nhận. Không publish tin mới. |
+| 24 | 5.6.1 | `5.6.1-alarms.png` | **Alarm và lịch sử gửi SNS.** CloudWatch → 3 alarm EC2; chụp ngưỡng và History CPU/RAM có action gửi SNS. Nếu lịch sử đã hết thời hạn, dùng ảnh/bản ghi nhóm đã lưu và ghi thời điểm của ảnh. |
+| 25 | 5.6.1 | `5.6.1-email.png` | **Email cảnh báo đã nhận.** Hộp thư của thành viên nhận SNS → thư cảnh báo đã nhận; chụp tên alarm, timestamp và state, che email cá nhân. |
+| 26 | 5.6.2 | `5.6.2-event-history.png` | **Tra cứu management events trên CloudTrail.** CloudTrail → Event history; chụp một hoạt động quản trị đã có, kèm Region, khoảng thời gian và chi tiết cần thiết, che identity khi chia sẻ. |
+| 27 | 5.6.2 | `5.6.2-trail-s3.png` | **Trail và log đã giao vào S3.** CloudTrail → alphabetuniverse-audit-trail → cấu hình logging/selectors, rồi bucket log → object hiện có. Có thể ghép hai view; không tạo Trail hay thao tác AWS mới để phát sinh log. |
+| 28 | 5.6.3 | `5.6.3-backup-settings.png` | **Cấu hình backup RDS hiện tại.** RDS → database → Maintenance & backups/Configuration; chụp retention 1 ngày và deletion protection theo trạng thái thực tế, không chỉnh cấu hình. |
+| 29 | 5.6.3 | `5.6.3-available-backups.png` | **Danh sách backup đang có.** RDS → Automated backups/Snapshots của database; chụp bản sao hiện có hoặc trạng thái trống. Không tạo snapshot/restore chỉ để có ảnh. |
+| 30 | 5.7.1 | `5.7.1-learning.png` | **Màn hình học của sản phẩm.** Web đã deploy → Learner → topic có dữ liệu → màn hình học; chụp ảnh/từ/nghĩa/icon âm thanh và tiến độ hiện có. |
+| 31 | 5.7.1 | `5.7.1-game-history.png` | **Phiên chơi và kết quả đã lưu.** Web → lịch sử/chi tiết phiên đã có; thấy sessionId, mode, status, điểm và attempts. Có thể ghép màn hình game đã lưu; không tạo phiên mới chỉ để chụp. |
+| 32 | 5.7.1 | `5.7.1-rds-data.png` | **Dữ liệu RDS khớp với phiên trên giao diện.** Công cụ DB → SELECT/view game_sessions và session_attempts cùng sessionId ở ảnh giao diện; thêm điểm/tiến độ liên quan nếu minh chứng nội dung đó; che dữ liệu cá nhân. |
+| 33 | 5.7.1 | `5.7.1-admin-audit.png` | **Lịch sử thay đổi cấu hình của Admin.** Web Admin → config và audit của một thay đổi đã có; đối chiếu game_config_audits bằng view chỉ đọc. Chụp before/after, actor, time theo dữ liệu thực tế. |
+| 34 | 5.7.2 | `5.7.2-unauthorised.png` | **Kết quả 401 trong hồ sơ kiểm thử.** Dùng ảnh/bản ghi API bảo vệ thiếu/sai JWT đã có; thể hiện method, endpoint, status và response, che token/cookie. Nếu chưa có ảnh, để vị trí chờ bổ sung. |
+| 35 | 5.7.2 | `5.7.2-forbidden.png` | **Kết quả 403 trong hồ sơ kiểm thử.** Dùng ảnh/bản ghi Learner gọi Admin hoặc local BLOCKED gọi API nghiệp vụ đã có; ghi đúng điều kiện. Không đổi role hay khóa tài khoản thật để lấy ảnh. |
+| 36 | 5.8 | `5.8-cleanup-amplify.png` | **AWS Amplify: chỉ chụp vị trí xóa.** Amplify → app → App settings → General settings. Mở trang General settings của app và chụp tên app cùng khu vực Delete app. Chỉ nhìn nút, không nhấn. |
+| 37 | 5.8 | `5.8-cleanup-cloudfront.png` | **Amazon CloudFront: chỉ chụp vị trí xóa.** CloudFront → Distributions → chọn distribution. Chọn đúng distribution để chụp tên/ID, trạng thái và nút Delete. Nếu Delete bị mờ, giữ nguyên. Không nhấn Disable để mở khóa Delete. |
+| 38 | 5.8 | `5.8-cleanup-waf.png` | **AWS WAF: chỉ chụp vị trí xóa.** WAF → Resources & protection packs (web ACLs) / Web ACLs → chọn Web ACL. Chụp Web ACL, association và vị trí Delete/thùng rác nếu Console hiển thị. Không bấm biểu tượng và không Disassociate tài nguyên để chuẩn bị xóa. |
+| 39 | 5.8 | `5.8-cleanup-ec2.png` | **Amazon EC2: chỉ chụp vị trí xóa.** EC2 → Instances → chọn instance → mở menu Instance state. Chỉ mở menu Instance state, chụp tên/ID, state và dòng Terminate (delete) instance. Không chọn dòng đó; không Stop hoặc Reboot instance. |
+| 40 | 5.8 | `5.8-cleanup-ebs.png` | **Amazon EBS: chỉ chụp vị trí xóa.** EC2 → Volumes → chọn volume → mở menu Actions. Đối chiếu volume ID với EC2 rồi chụp state/attachment và dòng Delete volume. Volume đang gắn có thể làm nút bị mờ; không Detach để chụp. |
+| 41 | 5.8 | `5.8-cleanup-rds.png` | **Amazon RDS: chỉ chụp vị trí xóa.** RDS → Databases → chọn DB → mở menu Actions. Chụp DB identifier/status và vị trí Delete. Giữ nguyên Deletion protection. Không vào Modify để tắt bảo vệ, không tạo snapshot và không nhập xác nhận xóa. |
+| 42 | 5.8 | `5.8-cleanup-s3-media.png` | **Amazon S3 — media: chỉ chụp vị trí xóa.** S3 → Buckets → chọn bucket media. Chụp bucket name và nút Delete trên trang danh sách. Không bấm Delete, không Empty bucket và không xóa object/version bên trong. |
+| 43 | 5.8 | `5.8-cleanup-s3-logs.png` | **Amazon S3 — CloudTrail logs: chỉ chụp vị trí xóa.** S3 → Buckets → chọn bucket log. Đối chiếu tên bucket với Trail trước khi chụp nút Delete. Giữ toàn bộ log; không Empty, không thay lifecycle và không xóa bucket. |
+| 44 | 5.8 | `5.8-cleanup-cognito.png` | **Amazon Cognito: chỉ chụp vị trí xóa.** Cognito → User pools → pool của dự án → Settings / User pool security. Chụp nhận diện User Pool, vị trí Delete user pool nếu có và trạng thái bảo vệ hiện tại. Không bấm Delete, không tắt Deletion protection, không xóa user hoặc App Client. |
+| 45 | 5.8 | `5.8-cleanup-cloudwatch.png` | **Amazon CloudWatch: chỉ chụp vị trí xóa.** CloudWatch → Alarms → All alarms → chọn alarm → mở menu Actions. Chụp tên alarm, state và dòng Delete. Không chọn Delete, không Disable actions, không đổi ngưỡng hoặc ép trạng thái alarm. |
+| 46 | 5.8 | `5.8-cleanup-sns.png` | **Amazon SNS: chỉ chụp vị trí xóa.** SNS → Topics → chọn topic. Chụp topic name/ARN và nút Delete. Không nhấn Delete topic/subscription và không Publish tin nhắn để lấy ảnh. |
+| 47 | 5.8 | `5.8-cleanup-cloudtrail.png` | **AWS CloudTrail: chỉ chụp vị trí xóa.** CloudTrail → Trails → mở Trail. Chụp tên Trail, trạng thái logging và vị trí nút Delete. Không bấm Delete, không Stop logging, không sửa event selectors. |
+| 48 | 5.8 | `5.8-cleanup-iam.png` | **AWS IAM: chỉ chụp vị trí xóa.** IAM → Roles → tìm và chọn role. Chụp role name và nút Delete trong danh sách Roles. Không bấm Delete, không gỡ policy/instance profile và không revoke session. |
+| 49 | 5.8 | `5.8-cleanup-vpc-endpoint.png` | **S3 Gateway Endpoint: chỉ chụp vị trí xóa.** Chọn endpoint, mở Actions; chụp tên/ID và mục Delete VPC endpoints. Không chọn mục xóa hoặc gỡ route table. |
+| 50 | 5.8 | `5.8-cleanup-vpc.png` | **Amazon VPC: chỉ chụp vị trí xóa.** VPC → Your VPCs → chọn VPC → mở menu Actions. Chụp VPC name/ID, CIDR và dòng Delete VPC. Không chọn Delete VPC; không xóa subnet, SG, route table, ENI hoặc tháo Internet Gateway. |
 
-## 5. Hướng dẫn chi tiết 14 ảnh Clean up
+## 5. Hướng dẫn chi tiết 15 ảnh Clean up
 
 **CHỈ CHỤP ẢNH. KHÔNG NHẤN DELETE/TERMINATE, KỂ CẢ ĐỂ MỞ HỘP XÁC NHẬN.**
 
@@ -289,7 +291,16 @@ Thứ tự dưới đây là **thứ tự chụp ảnh**, không phải quy trì
 
 **Tên ảnh cần lưu:** `5.8-cleanup-iam.png`.
 
-##### 14. Amazon VPC
+##### 14. S3 Gateway Endpoint
+
+**Tài nguyên:** alphabet-lab-s3-gateway (`vpce-01b53ae0f9f90ca02`), VPC alphabet-lab-vpc. **Region:** us-east-1.
+
+**Đường mở trang/menu:** VPC → Endpoints → chọn endpoint → mở menu Actions.
+
+**Điểm dừng:** Chụp tên/ID endpoint và vị trí mục **Delete VPC endpoints** trong menu. Chỉ mở menu; không chọn mục xóa, không mở hộp xác nhận và không gỡ liên kết route table. Thứ tự mục là thứ tự chụp ảnh.
+
+
+#### 15. Amazon VPC
 
 **Tài nguyên:** alphabet-lab-vpc. **Region:** us-east-1.
 
@@ -315,7 +326,7 @@ Thứ tự dưới đây là **thứ tự chụp ảnh**, không phải quy trì
 ## 7. Checklist trước khi gửi nhóm
 
 - [ ] Ba file Markdown được gửi cùng phiên bản.
-- [ ] 48 tên ảnh trong bảng khớp đường dẫn đã gắn trong hai bản Workshop.
+- [ ] 50 tên ảnh trong bảng khớp đường dẫn đã gắn trong hai bản Workshop.
 - [ ] Những ảnh đã có được đặt trong đúng `img/workshop/`; phần chưa có được ghi nhận để bổ sung.
 - [ ] Ảnh rõ, đúng tài nguyên/sự kiện và đã che thông tin cần thiết.
 - [ ] Member chụp Clean up không nhấn bất kỳ nút xóa nào hoặc thay đổi cấu hình/dữ liệu.

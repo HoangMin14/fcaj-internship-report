@@ -1,6 +1,6 @@
 # Alphabet Universe Workshop
 
-**Updated:** 27 November 2026. **Contents:** 23 sections, 48 image positions shared with the Vietnamese edition.
+**Updated:** 30 November 2026. **Contents:** 23 sections, 50 image positions shared with the Vietnamese edition.
 
 This Workshop presents the completed team project and instructions for collecting evidence from the existing system. The Clean up section documents control locations only; it does not execute resource deletion.
 
@@ -41,7 +41,6 @@ The team has completed the Alphabet Universe English-vocabulary application and 
 Chapters follow the system's components. At each image position, a member opens an existing resource or retained result record to capture evidence. The instructions help complete the report for the product already built.
 
 ### Contents
-
 - [5.1. Completed project overview](#ws-5-1)
 - [5.2. Deployment record and evidence inventory](#ws-5-2)
 - [5.3. Network and compute infrastructure](#ws-5-3)
@@ -52,8 +51,7 @@ Chapters follow the system's components. At each image position, a member opens 
 - [5.8. Clean up resources](#ws-5-8)
 
 ### Evidence set
-
-The Workshop contains **23 pages per language** and **48 shared image positions**. Screenshots come from AWS Console, product screens, RDS data and real operational/test records. As images are added, compare settings and captions against the captured state.
+The Workshop contains **23 pages per language** and **50 shared image positions**. Screenshots come from AWS Console, product screens, RDS data and real operational/test records. As images are added, compare settings and captions against the captured state.
 
 Missing images retain a placeholder. Backup configuration, WAF Monitor mode and test records are described within the scope of the available evidence.
 
@@ -66,22 +64,21 @@ Missing images retain a placeholder. Backup configuration, WAF Monitor mode and 
 Alphabet Universe is a completed English vocabulary application combining images, audio and letter-arrangement games. The team has implemented the frontend, backend, business data and AWS deployment. This Workshop documents the existing system and its deployment evidence.
 
 #### Project architecture
-
 Amplify hosts the frontend built with TypeScript and CSS; CloudFront provides HTTPS access to the Spring Boot API on EC2. Cognito manages identity, RDS PostgreSQL persists business data, S3 stores images/audio and Polly generates pronunciation. IAM, VPC, EBS, Systems Manager, CloudWatch, SNS, CloudTrail and WAF support infrastructure, permissions and operations.
 
 ![Deployed Alphabet Universe architecture](img/workshop/5.1-architecture.png)
 
 *Figure 5.1.1. Deployed Alphabet Universe architecture*
 
-#### Evidence scope
+EC2 accesses S3 in the same Region through **alphabet-lab-s3-gateway**, associated with the public route table. Browsers retrieve media directly using presigned URLs, separately from the EC2-to-S3 connection.
 
+#### Evidence scope
 - Backend infrastructure is in **us-east-1**; Amplify is managed in **ap-southeast-2**.
 - **Learner** and **Admin** roles with learning/game data in RDS.
 - Images should identify the actual Region, configuration, timestamp and resource state.
 - Operational records come from existing logs, alert history and data.
 
 #### Adding evidence
-
 Open existing resources or completed application screens, inspect the relevant information and capture the indicated views. Export the team's current architecture drawing. Reconcile captions and report statements with the images before submission.
 
 <a id="ws-5-2"></a>
@@ -89,7 +86,6 @@ Open existing resources or completed application screens, inspect the relevant i
 ### 5.2. Deployment record and evidence inventory
 
 #### System inventory
-
 | Component | Recorded configuration |
 |---|---|
 | Frontend | Amplify **english-learn-game-FE**, GitHub integration, main branch |
@@ -97,11 +93,11 @@ Open existing resources or completed application screens, inspect the relevant i
 | Backend service | **alphabet-universe-backend.service** |
 | Database | RDS PostgreSQL **alphabet-lab-postgres** |
 | Media | S3 **wordmotion-topic-images** |
+| S3 routing | S3 Gateway Endpoint **alphabet-lab-s3-gateway**, `vpce-01b53ae0f9f90ca02`, service `com.amazonaws.us-east-1.s3`, associated with **alphabet-lab-public-rt** |
 | HTTPS API | The project's CloudFront distribution |
 | Identity | The User Pool/App Client configured for the application |
 
 #### Deployment records
-
 Inspect the handed-over repository/commit and existing deployment history. Amplify identifies the frontend branch, commit and deployment status. Use recorded JAR-version or release information for the backend where available. Identify a commit as deployed only when the corresponding record supports it.
 
 ![Version and deployment history](img/workshop/5.2-deployment-record.png)
@@ -109,7 +105,6 @@ Inspect the handed-over repository/commit and existing deployment history. Ampli
 *Figure 5.2.1. Version and deployment history*
 
 #### Preparing evidence
-
 Use the team's existing viewing access and assign owners for AWS Console, application, data and alert-email screenshots. Child pages identify the views to inspect. Redact secrets in shared copies.
 
 Use actual record counts, email times and resource states from the team's evidence instead of example values.
@@ -133,7 +128,6 @@ Overview images should show EC2 in its public subnet and the database in private
 #### 5.3.1. VPC, subnets, routing and Security Groups
 
 ##### Implemented configuration
-
 **alphabet-lab-vpc** uses **10.20.0.0/16**. The backend public subnet is **10.20.1.0/24**. The DB subnet group covers **10.20.11.0/24** and **10.20.13.0/24** in two AZs. EC2-to-RDS communication uses local VPC routing.
 
 ![Existing VPC and subnets](img/workshop/5.3.1-vpc-map.png)
@@ -141,23 +135,42 @@ Overview images should show EC2 in its public subnet and the database in private
 *Figure 5.3.1.1. Existing VPC and subnets*
 
 ##### Routing evidence
+Route table **alphabet-lab-public-rt** (`rtb-0ce5ea8f37411563e`) is associated with subnet **alphabet-lab-public-a** (`subnet-014548b8caf45704a`). The team verified three **Active** routes:
 
-Open the existing **VPC → Route tables**, inspect Routes and associations for the public subnet, then inspect the private DB subnet tables. Capture the actual Internet Gateway route and private routing configuration.
+| Destination | Target |
+|---|---|
+| `10.20.0.0/16` | `local` |
+| `0.0.0.0/0` | `igw-05cdafdf3f08caf9a` |
+| `pl-63a5400a` — S3 prefix list | `vpce-01b53ae0f9f90ca02` |
 
-![Active route tables](img/workshop/5.3.1-routes.png)
+Open **VPC → Route tables → alphabet-lab-public-rt → Routes** to capture these routes and their current status. Keep the Internet Gateway route in place.
 
-*Figure 5.3.1.2. Active route tables*
+![Public route table with S3 Gateway Endpoint route](img/workshop/5.3.1-routes.png)
+
+*Figure 5.3.1.2. Routes in alphabet-lab-public-rt*
 
 ##### Connectivity evidence
-
 Inspect backend/RDS **Security Groups → Inbound rules**, recording actual sources and ports. The recorded backend configuration allows **TCP 8080 from 0.0.0.0/0** without SSH 22. RDS uses **5432**; capture its actual authorised source.
 
 ![Actual inbound rules](img/workshop/5.3.1-security-groups.png)
 
 *Figure 5.3.1.3. Actual inbound rules*
 
-##### Project role
+##### S3 Gateway Endpoint
 
+On **30 November 2026**, the team created **alphabet-lab-s3-gateway**, ID `vpce-01b53ae0f9f90ca02`, in **alphabet-lab-vpc**. It uses service `com.amazonaws.us-east-1.s3`, type **Gateway**, status **Available** (**Disponible** in the French console), the **Full access** endpoint policy, and an association with **alphabet-lab-public-rt**. Existing IAM and bucket policies still control S3 permissions.
+
+The S3 prefix-list route sends EC2 connections to S3 in the same Region through the gateway endpoint. No NAT Gateway is required for this path, and the gateway endpoint has no additional usage charge; S3 storage and request charges still apply. Browsers continue to retrieve images/audio directly using presigned URLs.
+
+The team uploaded a topic image through Admin/backend and confirmed that the new object `topic-images/41a65432-b3c3-4563-93d2-9d389884ccf5.jpg`, modified at **15:41:44 on 30 November 2026 (UTC+7)**, contained the selected image. This verifies the upload and object content; it does not replace website image-display or audio-playback tests.
+
+Open **VPC → Endpoints → alphabet-lab-s3-gateway → Details** and capture its name, ID, service, Gateway type, VPC and current status.
+
+![S3 Gateway Endpoint in alphabet-lab-vpc](img/workshop/5.3.1-s3-vpc-endpoint.png)
+
+*Figure 5.3.1.4. S3 Gateway Endpoint alphabet-lab-s3-gateway.*
+
+##### Project role
 The public subnet supports the API origin and EC2 egress; the database remains private. Preserve any existing direct-8080 path in the diagram/report and describe WAF's actual coverage.
 
 <a id="ws-5-3-2"></a>
@@ -260,7 +273,6 @@ RDS stores local accounts, learning content, game sessions, individual attempts,
 #### 5.4.2. S3 images, audio and Polly
 
 ##### Application media
-
 The **wordmotion-topic-images** S3 bucket stores images under **topic-images/** and MP3 files under **vocabulary-audio/**. The backend issues download URLs valid for **15 minutes**; browsers retrieve media directly from S3.
 
 Open **S3 → Buckets → wordmotion-topic-images → Objects**. Capture real application objects in both prefixes and their relevant format/size details. The experimental **audio/** prefix is not evidence of the application's audio flow.
@@ -269,8 +281,9 @@ Open **S3 → Buckets → wordmotion-topic-images → Objects**. Capture real ap
 
 *Figure 5.4.2.1. Application images and MP3 files in S3*
 
-##### Integrated pronunciation
+The backend uploads images/MP3 files to S3 in the same Region through **alphabet-lab-s3-gateway**, using the S3 prefix-list route in **alphabet-lab-public-rt**. Browsers receive presigned URLs and download files directly from S3, without traversing the VPC gateway endpoint.
 
+##### Integrated pronunciation
 The backend uses Polly with the **Joanna** voice, **Standard** engine and **MP3** output for English pronunciation. Generated files are stored in S3 and reused when a learner selects the audio icon.
 
 Evidence includes the voice/engine settings in the delivered code and an existing learning/game screen with its audio control. An existing MP3 request in browser Network can support this; redact its signed query and do not share a live download URL.
@@ -280,7 +293,6 @@ Evidence includes the voice/engine settings in the delivered code and an existin
 *Figure 5.4.2.2. Polly settings and pronunciation in the product*
 
 ##### Role in the product
-
 Polly provides pronunciation and S3 delivers the generated files. Playback uses the media associated with the vocabulary item. Screenshots demonstrate integration and storage; actual pronunciation checks should reflect the team's recorded test results.
 
 <a id="ws-5-4-3"></a>
@@ -850,7 +862,19 @@ Control reference: [AWS IAM — AWS](https://docs.aws.amazon.com/IAM/latest/User
 
 *Figure 5.8.13. AWS IAM: deletion control — not executed*
 
-##### 14. Amazon VPC
+##### 14. S3 Gateway Endpoint
+
+**Resource:** alphabet-lab-s3-gateway (`vpce-01b53ae0f9f90ca02`), VPC alphabet-lab-vpc. **Region:** us-east-1.
+
+**Page/menu navigation:** VPC → Endpoints → select the endpoint → open Actions.
+
+**Stop point:** Capture the endpoint name/ID and the **Delete VPC endpoints** menu entry. Open the menu only; do not select the deletion action, open a confirmation dialog, or remove route-table associations. Section numbering is the screenshot order.
+
+![Figure 5.8.14. S3 Gateway Endpoint: deletion control — not executed](img/workshop/5.8-cleanup-vpc-endpoint.png)
+
+*Figure 5.8.14. S3 Gateway Endpoint: deletion control — not executed*
+
+##### 15. Amazon VPC
 
 **Resource:** alphabet-lab-vpc. **Region:** us-east-1.
 
@@ -860,6 +884,7 @@ Control reference: [AWS IAM — AWS](https://docs.aws.amazon.com/IAM/latest/User
 
 Control reference: [Amazon VPC — AWS](https://docs.aws.amazon.com/vpc/latest/userguide/delete-vpc.html).
 
-![Figure 5.8.14. Amazon VPC: deletion control — not executed](img/workshop/5.8-cleanup-vpc.png)
+![Figure 5.8.15. Amazon VPC: deletion control — not executed](img/workshop/5.8-cleanup-vpc.png)
 
-*Figure 5.8.14. Amazon VPC: deletion control — not executed*
+*Figure 5.8.15. Amazon VPC: deletion control — not executed*
+

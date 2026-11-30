@@ -14,6 +14,8 @@ Mở **S3 → Buckets → wordmotion-topic-images → Objects**. Chụp object t
 
 {{< workshop-image file="5.4.2-s3-objects.png" alt="Ảnh và MP3 ứng dụng trên S3" caption="Hình 5.4.2.1. Ảnh và MP3 ứng dụng trên S3" >}}
 
+Backend upload ảnh/MP3 tới S3 cùng Region qua **alphabet-lab-s3-gateway**, theo route prefix list S3 của **alphabet-lab-public-rt**. Trình duyệt nhận presigned URL rồi tải file trực tiếp từ S3; không đi qua gateway endpoint của VPC.
+
 ### Phát âm đã tích hợp
 Backend sử dụng Polly **Joanna**, engine **Standard**, định dạng **MP3** để tạo phát âm tiếng Anh. MP3 được lưu trên S3 và dùng lại khi người học nhấn icon âm thanh.
 

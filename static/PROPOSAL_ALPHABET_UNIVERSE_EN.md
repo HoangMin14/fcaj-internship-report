@@ -33,7 +33,7 @@ Alphabet Universe combines an EC2-hosted application server with managed AWS ser
 - **Amazon S3:** store images/audio and maintain a separate audit-log bucket.
 - **Amazon EC2:** run the Java Spring Boot REST API.
 - **Amazon EBS:** store the EC2 operating system and application.
-- **Amazon VPC:** separate application/database subnets and control routing/connectivity.
+- **Amazon VPC:** separate application/database subnets, control connectivity, and route EC2-to-S3 traffic in the same Region through an **S3 Gateway Endpoint**, without requiring a NAT Gateway for this S3 access path.
 - **Amazon RDS for PostgreSQL:** persist local users and learning/game business data.
 - **AWS Systems Manager:** administer EC2 using Session Manager and Run Command.
 - **Amazon CloudWatch:** observe logs, metrics and resource health.

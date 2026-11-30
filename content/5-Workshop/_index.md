@@ -24,7 +24,7 @@ Chapters follow the system's components. At each image position, a member opens 
 - [5.8. Clean up resources]({{< relref "5-Workshop/5.8-cleanup" >}})
 
 ### Evidence set
-The Workshop contains **23 pages per language** and **48 shared image positions**. Screenshots come from AWS Console, product screens, RDS data and real operational/test records. As images are added, compare settings and captions against the captured state.
+The Workshop contains **23 pages per language** and **50 shared image positions**. Screenshots come from AWS Console, product screens, RDS data and real operational/test records. As images are added, compare settings and captions against the captured state.
 
 Missing images retain a placeholder. Backup configuration, WAF Monitor mode and test records are described within the scope of the available evidence.
 

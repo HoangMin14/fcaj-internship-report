@@ -14,6 +14,8 @@ Amplify hosts the frontend built with TypeScript and CSS; CloudFront provides HT
 
 {{< workshop-image file="5.1-architecture.png" alt="Deployed Alphabet Universe architecture" caption="Figure 5.1.1. Deployed Alphabet Universe architecture" >}}
 
+EC2 accesses S3 in the same Region through **alphabet-lab-s3-gateway**, associated with the public route table. Browsers retrieve media directly using presigned URLs, separately from the EC2-to-S3 connection.
+
 ### Evidence scope
 - Backend infrastructure is in **us-east-1**; Amplify is managed in **ap-southeast-2**.
 - **Learner** and **Admin** roles with learning/game data in RDS.

@@ -43,6 +43,8 @@ Amplify được quản lý ở **ap-southeast-2 — Sydney**; backend và RDS �
 
 Google là nhà cung cấp đăng nhập liên kết qua Cognito. Merriam-Webster hỗ trợ tra cứu IPA trong chức năng quản trị từ vựng. Việc thay Supabase bằng RDS cần được nghiệm thu dữ liệu và kết nối backend trước khi ngừng database cũ.
 
+Kết nối EC2 tới S3 trong us-east-1 sử dụng **alphabet-lab-s3-gateway** (`vpce-01b53ae0f9f90ca02`), liên kết **alphabet-lab-public-rt**. Route đang Active là `pl-63a5400a → vpce-01b53ae0f9f90ca02`. Trình duyệt tiếp tục tải media trực tiếp từ S3 bằng presigned URL.
+
 ### 2.3. Các chế độ chơi
 
 | Chế độ | Điều kiện và cách chơi | Điểm thưởng |

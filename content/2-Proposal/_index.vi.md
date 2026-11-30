@@ -40,7 +40,7 @@ Alphabet Universe kết hợp máy chủ ứng dụng trên EC2 với các dịc
 - **Amazon S3:** lưu ảnh, audio và bucket riêng cho nhật ký audit.
 - **Amazon EC2:** chạy REST API Java Spring Boot.
 - **Amazon EBS:** lưu hệ điều hành và ứng dụng của EC2.
-- **Amazon VPC:** phân tách subnet ứng dụng/database, định tuyến và kiểm soát kết nối.
+- **Amazon VPC:** phân tách subnet ứng dụng/database, kiểm soát kết nối và định tuyến EC2 tới S3 cùng Region qua **S3 Gateway Endpoint**; không cần NAT Gateway cho đường truy cập S3 này.
 - **Amazon RDS for PostgreSQL:** lưu dữ liệu người dùng local và nghiệp vụ học/game.
 - **AWS Systems Manager:** quản trị EC2 bằng Session Manager và Run Command.
 - **Amazon CloudWatch:** theo dõi log, metrics và tình trạng tài nguyên.

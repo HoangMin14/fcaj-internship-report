@@ -186,7 +186,17 @@ Thứ tự dưới đây là **thứ tự chụp ảnh**, không phải quy trì
 
 {{< workshop-image file="5.8-cleanup-iam.png" alt="Hình 5.8.13. AWS IAM: vị trí xóa — chưa thực thi" caption="Hình 5.8.13. AWS IAM: vị trí xóa — chưa thực thi" >}}
 
-#### 14. Amazon VPC
+#### 14. S3 Gateway Endpoint
+
+**Tài nguyên:** alphabet-lab-s3-gateway (`vpce-01b53ae0f9f90ca02`), VPC alphabet-lab-vpc. **Region:** us-east-1.
+
+**Đường mở trang/menu:** VPC → Endpoints → chọn endpoint → mở menu Actions.
+
+**Điểm dừng:** Chụp tên/ID endpoint và vị trí mục **Delete VPC endpoints** trong menu. Chỉ mở menu; không chọn mục xóa, không mở hộp xác nhận và không gỡ liên kết route table. Thứ tự mục là thứ tự chụp ảnh.
+
+{{< workshop-image file="5.8-cleanup-vpc-endpoint.png" alt="Hình 5.8.14. S3 Gateway Endpoint: vị trí xóa — chưa thực thi" caption="Hình 5.8.14. S3 Gateway Endpoint: vị trí xóa — chưa thực thi" >}}
+
+#### 15. Amazon VPC
 
 **Tài nguyên:** alphabet-lab-vpc. **Region:** us-east-1.
 
@@ -196,5 +206,5 @@ Thứ tự dưới đây là **thứ tự chụp ảnh**, không phải quy trì
 
 Đối chiếu vị trí chức năng trong [Amazon VPC — AWS](https://docs.aws.amazon.com/vpc/latest/userguide/delete-vpc.html).
 
-{{< workshop-image file="5.8-cleanup-vpc.png" alt="Hình 5.8.14. Amazon VPC: vị trí xóa — chưa thực thi" caption="Hình 5.8.14. Amazon VPC: vị trí xóa — chưa thực thi" >}}
+{{< workshop-image file="5.8-cleanup-vpc.png" alt="Hình 5.8.15. Amazon VPC: vị trí xóa — chưa thực thi" caption="Hình 5.8.15. Amazon VPC: vị trí xóa — chưa thực thi" >}}
 

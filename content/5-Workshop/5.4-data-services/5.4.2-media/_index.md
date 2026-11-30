@@ -14,6 +14,8 @@ Open **S3 → Buckets → wordmotion-topic-images → Objects**. Capture real ap
 
 {{< workshop-image file="5.4.2-s3-objects.png" alt="Application images and MP3 files in S3" caption="Figure 5.4.2.1. Application images and MP3 files in S3" >}}
 
+The backend uploads images/MP3 files to S3 in the same Region through **alphabet-lab-s3-gateway**, using the S3 prefix-list route in **alphabet-lab-public-rt**. Browsers receive presigned URLs and download files directly from S3, without traversing the VPC gateway endpoint.
+
 ### Integrated pronunciation
 The backend uses Polly with the **Joanna** voice, **Standard** engine and **MP3** output for English pronunciation. Generated files are stored in S3 and reused when a learner selects the audio icon.
 
